@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggelos — AI agents &amp; video pipelines, built to fixed price</title>
+<meta name="description" content="I build AI automation, agents and automated video pipelines at a fixed price. First working version in 3–7 days. See it running before you commit.">
+<meta property="og:title" content="Aggelos — AI agents &amp; video pipelines, built to fixed price">
+<meta property="og:description" content="Fixed-price builds. First working version in 3–7 days. Screen-shared live before you commit.">
+<meta property="og:image" content="assets/contact-sheet.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c0e12">
+<style>
+  :root{
+    --bg:#0c0e12; --panel:#14171d; --line:#23272f;
+    --ink:#e8eaee; --muted:#9aa2b1; --dim:#6c7484;
+    --amber:#f2b13c; --amber-dim:#8a6420; --plum:#a877b8;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.15; letter-spacing:-.02em; margin:0 0 .5em}
+  h1{font-size:clamp(2.1rem,5.4vw,3.6rem); font-weight:720}
+  h2{font-size:clamp(1.5rem,3.2vw,2.1rem); font-weight:680}
+  h3{font-size:1.06rem; font-weight:650}
+  p{margin:0 0 1em}
+  .muted{color:var(--muted)}
+  .dim{color:var(--dim)}
+  .eyebrow{
+    font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--amber); font-weight:650; margin:0 0 14px;
+  }
+  section{padding:76px 0; border-top:1px solid var(--line)}
+  section:first-of-type{border-top:0}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:20; backdrop-filter:blur(10px);
+    background:rgba(12,14,18,.82); border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; justify-content:space-between; height:60px}
+  .brand{font-weight:700; letter-spacing:-.01em; text-decoration:none}
+  .brand span{color:var(--amber)}
+  .btn{
+    display:inline-block; text-decoration:none; font-weight:620; font-size:.93rem;
+    padding:9px 17px; border-radius:8px; border:1px solid var(--line);
+    color:var(--ink); background:var(--panel); transition:.15s;
+  }
+  .btn:hover{border-color:#39404c; transform:translateY(-1px)}
+  .btn-primary{background:var(--amber); border-color:var(--amber); color:#14100a}
+  .btn-primary:hover{background:#ffc45a; border-color:#ffc45a}
+
+  /* hero */
+  .hero{padding:88px 0 72px}
+  .hero .lead{font-size:clamp(1.05rem,2vw,1.24rem); color:var(--muted); max-width:44ch}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .facts{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+    border-radius:12px; overflow:hidden; margin-top:52px;
+  }
+  .fact{background:var(--panel); padding:20px 22px}
+  .fact b{display:block; font-size:1.32rem; letter-spacing:-.02em}
+  .fact span{font-size:.86rem; color:var(--dim)}
+
+  /* lanes */
+  .lanes{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:26px 26px 22px; display:flex; flex-direction:column;
+  }
+  .card .tag{
+    align-self:flex-start; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+    font-weight:700; padding:4px 9px; border-radius:5px; margin-bottom:14px;
+    background:rgba(242,177,60,.13); color:var(--amber); border:1px solid rgba(242,177,60,.3);
+  }
+  .card.alt .tag{background:rgba(168,119,184,.13); color:var(--plum); border-color:rgba(168,119,184,.32)}
+  .card ul{list-style:none; margin:6px 0 20px; padding:0; color:var(--muted); font-size:.95rem}
+  .card li{padding:7px 0 7px 20px; position:relative; border-top:1px solid var(--line)}
+  .card li:first-child{border-top:0}
+  .card li::before{content:"→"; position:absolute; left:0; color:var(--amber); font-size:.85em; top:8px}
+  .card.alt li::before{color:var(--plum)}
+  .prices{margin-top:auto; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem}
+  .prices div{display:flex; justify-content:space-between; gap:12px; padding:5px 0}
+  .prices b{color:var(--ink); font-weight:640; white-space:nowrap}
+
+  /* proof */
+  .video-slot{
+    position:relative; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; overflow:hidden; aspect-ratio:16/9;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .video-slot video{width:100%; height:100%; object-fit:contain; background:#000; display:block}
+  .video-fallback{padding:28px; max-width:46ch}
+  .video-fallback .ico{font-size:1.7rem; margin-bottom:8px}
+  .video-fallback p{font-size:.92rem; color:var(--muted); margin:0 0 6px}
+  .video-fallback code{
+    font-size:.82rem; background:#0a0c0f; border:1px solid var(--line);
+    padding:2px 6px; border-radius:5px; color:var(--amber);
+  }
+  .frames{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px; margin-top:22px;
+  }
+  .frames figure{margin:0}
+  .frames img{
+    width:100%; aspect-ratio:9/16; object-fit:cover; object-position:center;
+    border-radius:10px; border:1px solid var(--line); display:block;
+    background:var(--panel);
+  }
+  .frames figcaption{font-size:.78rem; color:var(--dim); margin-top:8px; text-align:center}
+  .sheet{margin-top:26px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:26px; align-items:start}
+  .sheet img{width:100%; border-radius:12px; border:1px solid var(--line); display:block}
+  .sheet .note{font-size:.93rem; color:var(--muted)}
+  .sheet .note b{color:var(--ink)}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; counter-reset:s}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px}
+  .step::before{
+    counter-increment:s; content:counter(s);
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; margin-bottom:14px;
+    background:rgba(242,177,60,.13); border:1px solid rgba(242,177,60,.32);
+    color:var(--amber); font-weight:700; font-size:.9rem;
+  }
+  .step p{font-size:.94rem; color:var(--muted); margin:0}
+
+  /* contact */
+  .contact{text-align:center; padding:84px 0}
+  .contact .big{
+    font-size:clamp(1.3rem,3.4vw,2rem); font-weight:680; letter-spacing:-.02em;
+    margin-bottom:8px; word-break:break-word;
+  }
+  .contact .big a{color:var(--amber); text-decoration:none; border-bottom:2px solid rgba(242,177,60,.35)}
+  .contact .big a:hover{border-bottom-color:var(--amber)}
+  footer{border-top:1px solid var(--line); padding:26px 0; font-size:.84rem; color:var(--dim)}
+  .foot{display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between}
+
+  @media (max-width:640px){
+    section{padding:56px 0}
+    .hero{padding:60px 0 48px}
+    .sheet{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">Aggelos<span>.</span></a>
+    <a class="btn btn-primary" href="mailto:loisttv@gmail.com?subject=Fixed-price%20build">Email me</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Available for new projects</p>
+      <h1>AI agents and video pipelines,<br>built to a fixed price.</h1>
+      <p class="lead">
+        One number, one deadline, one person. First working version in 3–7 days —
+        screen-shared live before you commit to anything.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:loisttv@gmail.com?subject=Fixed-price%20build&body=Hi%20Aggelos%2C%0A%0AThe%20thing%20I%20need%20built%3A%0A">Start a project</a>
+        <a class="btn" href="#proof">See something I built</a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>Fixed price</b><span>Never hourly. Scope moves, price doesn't.</span></div>
+        <div class="fact"><b>3–7 days</b><span>To a first working version you can click.</span></div>
+        <div class="fact"><b>15 minutes</b><span>To scope it. Bring your worst repetitive task.</span></div>
+        <div class="fact"><b>Greece</b><span>Working 8am–10pm, replies within a day.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow">What I build</p>
+      <h2>Two things, done properly.</h2>
+      <div class="lanes" style="margin-top:34px">
+
+        <div class="card">
+          <span class="tag">AI automation &amp; agents</span>
+          <h3>Software that does the work you keep doing by hand.</h3>
+          <ul>
+            <li>Agents and chatbots wired into your real systems — inbox, docs, CRM, internal tools</li>
+            <li>Process automation that kills the copy-paste routine</li>
+            <li>LLM integrations: retrieval, tool-calling, evals, guardrails</li>
+          </ul>
+          <div class="prices">
+            <div><span>Diagnostic + build plan</span><b>$150–300</b></div>
+            <div><span>One automation, scoped and shipped</span><b>$500–1,200</b></div>
+            <div><span>Multi-step system with integrations</span><b>$1,500–4,000</b></div>
+          </div>
+        </div>
+
+        <div class="card alt">
+          <span class="tag">Creative &amp; video tooling</span>
+          <h3>Content pipelines that produce and publish without you.</h3>
+          <ul>
+            <li>Automated short-form video: script → voice → render → publish</li>
+            <li>Remotion template systems, batch rendering, scheduling, auto-publishing</li>
+            <li>Content-ops tooling for creators, agencies and faceless channels</li>
+          </ul>
+          <div class="prices">
+            <div><span>One template + render pipeline</span><b>$400–900</b></div>
+            <div><span>Full pipeline with scheduling</span><b>$1,200–3,000</b></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <p class="eyebrow">Proof</p>
+      <h2>Built, not claimed.</h2>
+      <p class="muted" style="max-width:58ch">
+        Everything below is work I wrote, animated, scored and rendered in code —
+        no stock footage, no templates bought off a marketplace.
+      </p>
+
+      <div class="video-slot" style="margin-top:28px">
+        <video id="demo" controls playsinline preload="metadata" poster="assets/contact-sheet.jpg">
+          <source src="assets/demo.mp4" type="video/mp4">
+        </video>
+        <div class="video-fallback" id="fallback" hidden>
+          <div class="ico">▶</div>
+          <p><b>30-second demo goes here</b></p>
+          <p>Drop a screen recording at <code>assets/demo.mp4</code> and it plays on this page — one line of input, rendered short, published.</p>
+        </div>
+      </div>
+
+      <div class="frames">
+        <figure>
+          <img src="assets/frame-museum.jpg" alt="Museum display case, single key light" loading="lazy" width="540" height="960">
+          <figcaption>Shot 01 — museum case</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/frame-barrage.jpg" alt="Character flying through artillery bursts" loading="lazy" width="540" height="960">
+          <figcaption>Shot 14 — through the barrage</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/frame-home.jpg" alt="Night scene, house with lit window" loading="lazy" width="540" height="960">
+          <figcaption>Shot 21 — home at night</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/frame-medal.jpg" alt="Museum hall wide shot" loading="lazy" width="540" height="960">
+          <figcaption>Shot 27 — the hall</figcaption>
+        </figure>
+      </div>
+
+      <div class="sheet">
+        <img src="assets/contact-sheet.jpg" alt="Contact sheet of every shot in the short" loading="lazy" width="1400" height="1536">
+        <div class="note">
+          <p><b>What this is.</b> A 61-second animated short, planned shot by shot before a single frame was rendered: 28 shots, 1,838 frames at 1080×1920, every camera move, light state and sound cue written down first.</p>
+          <p><b>What runs it.</b> React and Three.js through Remotion for the visuals, text-to-speech for narration, synthesized sound design and an original score, then an uploader that pushes finished videos to YouTube and TikTok with a dry-run preview and full metadata control.</p>
+          <p><b>Why it matters to you.</b> This is the same shape of system I'd build for you: an input, a pipeline, and a finished asset out the other end — without a person in the middle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, no agency theatre.</h2>
+      <div class="steps" style="margin-top:34px">
+        <div class="step">
+          <h3>Show me the task</h3>
+          <p>Fifteen minutes. Bring the most annoying repetitive thing your team does every week — that's the thing worth automating.</p>
+        </div>
+        <div class="step">
+          <h3>One price, one date</h3>
+          <p>You get a single number and a deadline. If the scope turns out bigger, the scope shrinks — the price doesn't move.</p>
+        </div>
+        <div class="step">
+          <h3>See it running</h3>
+          <p>First working version in 3–7 days, screen-shared live. You pay for something you've already watched work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow">Start here</p>
+      <p class="big"><a href="mailto:loisttv@gmail.com?subject=Fixed-price%20build">loisttv@gmail.com</a></p>
+      <p class="muted">Tell me what you need built in two sentences. You'll get a fixed quote back, not a discovery call about a discovery call.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" href="mailto:loisttv@gmail.com?subject=Fixed-price%20build&body=Hi%20Aggelos%2C%0A%0AThe%20thing%20I%20need%20built%3A%0A">Email me</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Aggelos · Fixed-price builds</span>
+    <span>Greece · 8am–10pm</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var v = document.getElementById('demo');
+    var f = document.getElementById('fallback');
+    function check() {
+      if (v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || v.readyState === 0) {
+        v.style.display = 'none';
+        f.hidden = false;
+      }
+    }
+    v.addEventListener('error', check, true);
+    window.addEventListener('load', function () { setTimeout(check, 1200); });
+  })();
+</script>
+
+</body>
+</html>
